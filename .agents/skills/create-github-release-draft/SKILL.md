@@ -69,8 +69,8 @@ limits are reached. Do not interpret authentication/API errors as empty lists.
   gh api --paginate "repos/cake-contrib/Cake.AzureDevOps/pulls/<pr-number>/reviews?per_page=100" --jq '.[] | {user:.user.login,state}'
   ```
 
-* This is one addin, packaged for script runners and Frosting, not the Cake.Issues
-  addin family. Use type sections without `General` or per-addin area groups.
+* This is one addin, packaged for script runners and Frosting. Use type sections
+  without `General` or per-addin area groups.
   Merge issue and PR labels, selecting the first applicable type in this order:
   `Breaking change`, `Feature`, `Improvement`, `Bug`, `Dependencies`, `Documentation`.
   These names match `GitReleaseManager.yaml`. Resolve missing/conflicting labels
@@ -94,9 +94,8 @@ limits are reached. Do not interpret authentication/API errors as empty lists.
 ## Write and review the notes
 
 Use [release-template.md](templates/release-template.md). Replace all placeholders,
-omit empty sections and retain the section order. Do not reuse Cake.Issues-specific
-requirements or its versioned website URLs: this repository uses the unversioned
-`https://cake-contrib.github.io/Cake.AzureDevOps/` site.
+omit empty sections and retain the section order. This repository uses the
+unversioned `https://cake-contrib.github.io/Cake.AzureDevOps/` site.
 
 Verify requirements against the recorded **source commit**, not the current
 checkout or previous release:

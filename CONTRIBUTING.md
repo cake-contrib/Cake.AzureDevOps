@@ -42,10 +42,7 @@ Agent-assisted releases use the skills in [.agents/skills](.agents/skills):
 
 The shared [release draft](.agents/skills/create-github-release-draft/SKILL.md) and
 [release notes link](.agents/skills/update-release-notes-link/SKILL.md) skills can
-also be used independently. These workflows are adapted from the
-[Cake.Issues release skills](https://github.com/cake-contrib/Cake.Issues/tree/develop/.agents/skills).
-Unlike Cake.Issues, this repository has no website release news posts, centralized
-example-version setting or inter-package Frosting dependency ranges to update.
+also be used independently.
 
 Release operations target the canonical `cake-contrib/Cake.AzureDevOps` repository,
 not a fork. Publishing the GitHub release is a manual step: it creates the tag

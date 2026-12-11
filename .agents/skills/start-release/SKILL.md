@@ -6,7 +6,6 @@ description: Prepare a Cake.AzureDevOps release branch from develop, create a Gi
 # Start a release
 
 Follow [CONTRIBUTING.md](../../../CONTRIBUTING.md) for the release overview.
-These skills are adapted from the [Cake.Issues release skills](https://github.com/cake-contrib/Cake.Issues/tree/develop/.agents/skills).
 
 ## Inputs and prerequisites
 
@@ -81,11 +80,8 @@ These skills are adapted from the [Cake.Issues release skills](https://github.co
 
 ## Repository-specific scope
 
-Unlike Cake.Issues, this repository has no release news-post directory or
-centralized documentation example-version variable. Its examples use unversioned
-`#addin "Cake.AzureDevOps"` directives. Do not invent a news post or example-version
-commit. There are also no dependencies between this repository's own packages
-to advance for a major release. Do not change `Cake.Core` or other external
+Examples use unversioned `#addin "Cake.AzureDevOps"` directives. Do not invent a
+news post or example-version commit. Do not change `Cake.Core` or other external
 dependency versions as a substitute.
 
 Leave the draft unpublished and do not create a tag. Hand off the release branch
