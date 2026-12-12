@@ -33,8 +33,8 @@ Run build commands from the repository root:
 
 The build uses Cake.Recipe ([recipe.cake](recipe.cake)), the Cake .NET Tool
 ([.config/dotnet-tools.json](.config/dotnet-tools.json)) and GitVersion.
-[global.json](global.json) pins the .NET 10 SDK. GitVersion additionally needs
-the .NET 5 runtime, and the unit tests run on .NET 8, 9 and 10, so those
+[global.json](global.json) pins the .NET 11 SDK. GitVersion additionally needs
+the .NET 5 runtime, and the unit tests run on .NET 10 and 11, so those
 runtimes must be installed as well. On Linux and macOS Cake.Recipe also
 requires Mono.
 

@@ -5,8 +5,7 @@ Follow [the shared instructions](../AGENTS.md).
 ## Structure
 
 - `Cake.AzureDevOps.sln` contains the addin (`Cake.AzureDevOps`) and its unit
-  tests (`Cake.AzureDevOps.Tests`). Both target `net8.0`, `net9.0` and
-  `net10.0`.
+  tests (`Cake.AzureDevOps.Tests`). Both target `net10.0` and `net11.0`.
 - Aliases are defined in the partial `AzureDevOpsAliases` class, split by area
   into `AzureDevOpsAliases.*.cs` files.
 - Functionality is organized by Azure DevOps service: `Authentication`,

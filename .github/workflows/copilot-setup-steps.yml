@@ -31,12 +31,11 @@ jobs:
       - name: Install .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          # .NET 5 required for GitVersion, .NET 8 and 9 required for running unit tests
+          # .NET 5 required for GitVersion, .NET 10 and 11 required for running unit tests
           dotnet-version: |
             5.x
-            8.x
-            9.x
             10.x
+            11.x
       # Ubuntu 24.04 does not have Mono installed, which is required for Cake.Recipe
       - name: Install Mono
         run: sudo apt-get update && sudo apt-get install -y mono-complete

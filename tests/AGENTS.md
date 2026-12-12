@@ -8,7 +8,7 @@ Follow [the shared instructions](../AGENTS.md).
   package with the Cake .NET Tool.
 - `frosting/<TFM>` contains integration tests using the
   `Cake.Frosting.AzureDevOps` package with Cake Frosting.
-- Tests exist for `net8.0`, `net9.0` and `net10.0`. Keep the tasks of all
+- Tests exist for `net10.0` and `net11.0`. Keep the tasks of all
   runner variants and target frameworks in sync when adding or changing tests.
 - `Verify-Packages.ps1` checks that the script-runner package contains all
   required runtime dependencies.
