@@ -1,0 +1,44 @@
+name: "Copilot Setup Steps"
+
+# Automatically run the setup steps when they are changed to allow for easy validation, and
+# allow manual testing through the repository's "Actions" tab
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  # The job MUST be called `copilot-setup-steps` or it will not be picked up by Copilot.
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+
+    # Set the permissions to the lowest permissions possible needed for the steps.
+    # Copilot will be given its own token for its operations.
+    permissions:
+      contents: read
+
+    # Defined steps will run before the agent starts.
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Install .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          # .NET 5 required for GitVersion, .NET 8 and 9 required for running unit tests
+          dotnet-version: |
+            5.x
+            8.x
+            9.x
+            10.x
+      # Ubuntu 24.04 does not have Mono installed, which is required for Cake.Recipe
+      - name: Install Mono
+        run: sudo apt-get update && sudo apt-get install -y mono-complete
+      - name: Restore .NET tools
+        run: dotnet tool restore
