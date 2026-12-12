@@ -21,18 +21,20 @@ jobs:
     inputs:
       version: '5.x'
     displayName: 'Install .NET 5'
+  # The Cake.Recipe bootstrap uses Cake 2.3, which cannot detect .NET 10 and later.
   - task: UseDotNet@2
     inputs:
-      version: '8.x'
-    displayName: 'Install .NET 8'
-  - task: UseDotNet@2
-    inputs:
-      version: '9.x'
-    displayName: 'Install .NET 9'
+      packageType: runtime
+      version: '6.x'
+    displayName: 'Install .NET 6 runtime for Cake.Recipe'
   - task: UseDotNet@2
     inputs:
       version: '10.x'
     displayName: 'Install .NET 10'
+  - task: UseDotNet@2
+    inputs:
+      version: '11.x'
+    displayName: 'Install .NET 11'
   - powershell: |
       $ENV:CAKE_SKIP_GITVERSION=([string]::IsNullOrEmpty($ENV:SYSTEM_PULLREQUEST_PULLREQUESTID) -eq $False).ToString()
       .\build.ps1
@@ -55,18 +57,20 @@ jobs:
     inputs:
       version: '5.x'
     displayName: 'Install .NET 5'
+  # The Cake.Recipe bootstrap uses Cake 2.3, which cannot detect .NET 10 and later.
   - task: UseDotNet@2
     inputs:
-      version: '8.x'
-    displayName: 'Install .NET 8'
-  - task: UseDotNet@2
-    inputs:
-      version: '9.x'
-    displayName: 'Install .NET 9'
+      packageType: runtime
+      version: '6.x'
+    displayName: 'Install .NET 6 runtime for Cake.Recipe'
   - task: UseDotNet@2
     inputs:
       version: '10.x'
     displayName: 'Install .NET 10'
+  - task: UseDotNet@2
+    inputs:
+      version: '11.x'
+    displayName: 'Install .NET 11'
   - bash: |
       set -e
       brew install --cask mono-mdk
@@ -94,18 +98,20 @@ jobs:
     inputs:
       version: '5.x'
     displayName: 'Install .NET 5'
+  # The Cake.Recipe bootstrap uses Cake 2.3, which cannot detect .NET 10 and later.
   - task: UseDotNet@2
     inputs:
-      version: '8.x'
-    displayName: 'Install .NET 8'
-  - task: UseDotNet@2
-    inputs:
-      version: '9.x'
-    displayName: 'Install .NET 9'
+      packageType: runtime
+      version: '6.x'
+    displayName: 'Install .NET 6 runtime for Cake.Recipe'
   - task: UseDotNet@2
     inputs:
       version: '10.x'
     displayName: 'Install .NET 10'
+  - task: UseDotNet@2
+    inputs:
+      version: '11.x'
+    displayName: 'Install .NET 11'
   - bash: |
       ./build.sh --verbosity=diagnostic
     displayName: 'Cake Build'
@@ -114,56 +120,6 @@ jobs:
   - publish: $(Build.SourcesDirectory)/BuildArtifacts/Packages/NuGet
     artifact: NuGet Package Ubuntu
     displayName: 'Publish NuGet package as build artifact'
-
-# Integration Tests Frosting Windows (.NET 8)
-- job: Test_Frosting_Windows_Net8
-  displayName: Integration Tests Frosting Windows (.NET 8)
-  dependsOn: Build_Windows
-  pool:
-    vmImage: 'windows-2022'
-  steps:
-  - download: current
-    artifact: NuGet Package Windows
-    displayName: 'Download build artifact'
-  - task: CopyFiles@2
-    inputs:
-      sourceFolder: $(Pipeline.Workspace)/NuGet Package Windows
-      targetFolder: $(Build.SourcesDirectory)/BuildArtifacts/Packages/NuGet
-    displayName: 'Copy build artifact for test run'
-  - task: UseDotNet@2
-    inputs:
-      version: '8.x'
-    displayName: 'Install .NET 8'
-  - powershell: ./build.ps1 --verbosity=diagnostic
-    workingDirectory: ./tests/frosting/net8.0
-    displayName: 'Run integration tests'
-    env:
-      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
-
-# Integration Tests Frosting Windows (.NET 9)
-- job: Test_Frosting_Windows_Net9
-  displayName: Integration Tests Frosting Windows (.NET 9)
-  dependsOn: Build_Windows
-  pool:
-    vmImage: 'windows-2022'
-  steps:
-  - download: current
-    artifact: NuGet Package Windows
-    displayName: 'Download build artifact'
-  - task: CopyFiles@2
-    inputs:
-      sourceFolder: $(Pipeline.Workspace)/NuGet Package Windows
-      targetFolder: $(Build.SourcesDirectory)/BuildArtifacts/Packages/NuGet
-    displayName: 'Copy build artifact for test run'
-  - task: UseDotNet@2
-    inputs:
-      version: '9.x'
-    displayName: 'Install .NET 9'
-  - powershell: ./build.ps1 --verbosity=diagnostic
-    workingDirectory: ./tests/frosting/net9.0
-    displayName: 'Run integration tests'
-    env:
-      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 
 - job: Test_Frosting_Windows_Net10
   displayName: Integration Tests Frosting Windows (.NET 10)
@@ -189,9 +145,8 @@ jobs:
     env:
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 
-# Integration Tests Script Runner Windows (.NET 8)
-- job: Test_Script_Runner_Windows_Net8
-  displayName: Integration Tests Script Runner Windows (.NET 8)
+- job: Test_Frosting_Windows_Net11
+  displayName: Integration Tests Frosting Windows (.NET 11)
   dependsOn: Build_Windows
   pool:
     vmImage: 'windows-2022'
@@ -206,35 +161,10 @@ jobs:
     displayName: 'Copy build artifact for test run'
   - task: UseDotNet@2
     inputs:
-      version: '8.x'
-    displayName: 'Install .NET 8'
+      version: '11.x'
+    displayName: 'Install .NET 11'
   - powershell: ./build.ps1 --verbosity=diagnostic
-    workingDirectory: ./tests/script-runner/net8.0
-    displayName: 'Run integration tests'
-    env:
-      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
-
-# Integration Tests Script Runner Windows (.NET 9)
-- job: Test_Script_Runner_Windows_Net9
-  displayName: Integration Tests Script Runner Windows (.NET 9)
-  dependsOn: Build_Windows
-  pool:
-    vmImage: 'windows-2022'
-  steps:
-  - download: current
-    artifact: NuGet Package Windows
-    displayName: 'Download build artifact'
-  - task: CopyFiles@2
-    inputs:
-      sourceFolder: $(Pipeline.Workspace)/NuGet Package Windows
-      targetFolder: $(Build.SourcesDirectory)/BuildArtifacts/Packages/NuGet
-    displayName: 'Copy build artifact for test run'
-  - task: UseDotNet@2
-    inputs:
-      version: '9.x'
-    displayName: 'Install .NET 9'
-  - powershell: ./build.ps1 --verbosity=diagnostic
-    workingDirectory: ./tests/script-runner/net9.0
+    workingDirectory: ./tests/frosting/net11.0
     displayName: 'Run integration tests'
     env:
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
@@ -263,52 +193,26 @@ jobs:
     env:
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 
-# Integration Tests Frosting macOS (.NET 8)
-- job: Test_Frosting_macOS_Net8
-  displayName: Integration Tests Frosting macOS (.NET 8)
-  dependsOn: Build_macOS
+- job: Test_Script_Runner_Windows_Net11
+  displayName: Integration Tests Script Runner Windows (.NET 11)
+  dependsOn: Build_Windows
   pool:
-    vmImage: 'macOS-15'
+    vmImage: 'windows-2022'
   steps:
   - download: current
-    artifact: NuGet Package macOS
+    artifact: NuGet Package Windows
     displayName: 'Download build artifact'
   - task: CopyFiles@2
     inputs:
-      sourceFolder: $(Pipeline.Workspace)/NuGet Package macOS
+      sourceFolder: $(Pipeline.Workspace)/NuGet Package Windows
       targetFolder: $(Build.SourcesDirectory)/BuildArtifacts/Packages/NuGet
     displayName: 'Copy build artifact for test run'
   - task: UseDotNet@2
     inputs:
-      version: '8.x'
-    displayName: 'Install .NET 8'
-  - bash: ./build.sh --verbosity=diagnostic
-    workingDirectory: ./tests/frosting/net8.0
-    displayName: 'Run integration tests'
-    env:
-      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
-
-# Integration Tests Frosting macOS (.NET 9)
-- job: Test_Frosting_macOS_Net9
-  displayName: Integration Tests Frosting macOS (.NET 9)
-  dependsOn: Build_macOS
-  pool:
-    vmImage: 'macOS-15'
-  steps:
-  - download: current
-    artifact: NuGet Package macOS
-    displayName: 'Download build artifact'
-  - task: CopyFiles@2
-    inputs:
-      sourceFolder: $(Pipeline.Workspace)/NuGet Package macOS
-      targetFolder: $(Build.SourcesDirectory)/BuildArtifacts/Packages/NuGet
-    displayName: 'Copy build artifact for test run'
-  - task: UseDotNet@2
-    inputs:
-      version: '9.x'
-    displayName: 'Install .NET 9'
-  - bash: ./build.sh --verbosity=diagnostic
-    workingDirectory: ./tests/frosting/net9.0
+      version: '11.x'
+    displayName: 'Install .NET 11'
+  - powershell: ./build.ps1 --verbosity=diagnostic
+    workingDirectory: ./tests/script-runner/net11.0
     displayName: 'Run integration tests'
     env:
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
@@ -337,9 +241,8 @@ jobs:
     env:
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 
-# Integration Tests Script Runner macOS (.NET 8)
-- job: Test_Script_Runner_macOS_Net8
-  displayName: Integration Tests Script Runner macOS (.NET 8)
+- job: Test_Frosting_macOS_Net11
+  displayName: Integration Tests Frosting macOS (.NET 11)
   dependsOn: Build_macOS
   pool:
     vmImage: 'macOS-15'
@@ -354,35 +257,10 @@ jobs:
     displayName: 'Copy build artifact for test run'
   - task: UseDotNet@2
     inputs:
-      version: '8.x'
-    displayName: 'Install .NET 8'
+      version: '11.x'
+    displayName: 'Install .NET 11'
   - bash: ./build.sh --verbosity=diagnostic
-    workingDirectory: ./tests/script-runner/net8.0
-    displayName: 'Run integration tests'
-    env:
-      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
-
-# Integration Tests Script Runner macOS (.NET 9)
-- job: Test_Script_Runner_macOS_Net9
-  displayName: Integration Tests Script Runner macOS (.NET 9)
-  dependsOn: Build_macOS
-  pool:
-    vmImage: 'macOS-15'
-  steps:
-  - download: current
-    artifact: NuGet Package macOS
-    displayName: 'Download build artifact'
-  - task: CopyFiles@2
-    inputs:
-      sourceFolder: $(Pipeline.Workspace)/NuGet Package macOS
-      targetFolder: $(Build.SourcesDirectory)/BuildArtifacts/Packages/NuGet
-    displayName: 'Copy build artifact for test run'
-  - task: UseDotNet@2
-    inputs:
-      version: '9.x'
-    displayName: 'Install .NET 9'
-  - bash: ./build.sh --verbosity=diagnostic
-    workingDirectory: ./tests/script-runner/net9.0
+    workingDirectory: ./tests/frosting/net11.0
     displayName: 'Run integration tests'
     env:
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
@@ -411,52 +289,26 @@ jobs:
     env:
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 
-# Integration Tests Frosting Ubuntu (.NET 8)
-- job: Test_Frosting_Ubuntu_Net8
-  displayName: Integration Tests Frosting Ubuntu (.NET 8)
-  dependsOn: Build_Ubuntu
+- job: Test_Script_Runner_macOS_Net11
+  displayName: Integration Tests Script Runner macOS (.NET 11)
+  dependsOn: Build_macOS
   pool:
-    vmImage: 'ubuntu-22.04'
+    vmImage: 'macOS-15'
   steps:
   - download: current
-    artifact: NuGet Package Ubuntu
+    artifact: NuGet Package macOS
     displayName: 'Download build artifact'
   - task: CopyFiles@2
     inputs:
-      sourceFolder: $(Pipeline.Workspace)/NuGet Package Ubuntu
+      sourceFolder: $(Pipeline.Workspace)/NuGet Package macOS
       targetFolder: $(Build.SourcesDirectory)/BuildArtifacts/Packages/NuGet
     displayName: 'Copy build artifact for test run'
   - task: UseDotNet@2
     inputs:
-      version: '8.x'
-    displayName: 'Install .NET 8'
+      version: '11.x'
+    displayName: 'Install .NET 11'
   - bash: ./build.sh --verbosity=diagnostic
-    workingDirectory: ./tests/frosting/net8.0
-    displayName: 'Run integration tests'
-    env:
-      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
-
-# Integration Tests Frosting Ubuntu (.NET 9)
-- job: Test_Frosting_Ubuntu_Net9
-  displayName: Integration Tests Frosting Ubuntu (.NET 9)
-  dependsOn: Build_Ubuntu
-  pool:
-    vmImage: 'ubuntu-22.04'
-  steps:
-  - download: current
-    artifact: NuGet Package Ubuntu
-    displayName: 'Download build artifact'
-  - task: CopyFiles@2
-    inputs:
-      sourceFolder: $(Pipeline.Workspace)/NuGet Package Ubuntu
-      targetFolder: $(Build.SourcesDirectory)/BuildArtifacts/Packages/NuGet
-    displayName: 'Copy build artifact for test run'
-  - task: UseDotNet@2
-    inputs:
-      version: '9.x'
-    displayName: 'Install .NET 9'
-  - bash: ./build.sh --verbosity=diagnostic
-    workingDirectory: ./tests/frosting/net9.0
+    workingDirectory: ./tests/script-runner/net11.0
     displayName: 'Run integration tests'
     env:
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
@@ -485,9 +337,8 @@ jobs:
     env:
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 
-# Integration Tests Script Runner Ubuntu (.NET 8)
-- job: Test_Script_Runner_Ubuntu_Net8
-  displayName: Integration Tests Script Runner Ubuntu (.NET 8)
+- job: Test_Frosting_Ubuntu_Net11
+  displayName: Integration Tests Frosting Ubuntu (.NET 11)
   dependsOn: Build_Ubuntu
   pool:
     vmImage: 'ubuntu-22.04'
@@ -502,35 +353,10 @@ jobs:
     displayName: 'Copy build artifact for test run'
   - task: UseDotNet@2
     inputs:
-      version: '8.x'
-    displayName: 'Install .NET 8'
+      version: '11.x'
+    displayName: 'Install .NET 11'
   - bash: ./build.sh --verbosity=diagnostic
-    workingDirectory: ./tests/script-runner/net8.0
-    displayName: 'Run integration tests'
-    env:
-      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
-
-# Integration Tests Script Runner Ubuntu (.NET 9)
-- job: Test_Script_Runner_Ubuntu_Net9
-  displayName: Integration Tests Script Runner Ubuntu (.NET 9)
-  dependsOn: Build_Ubuntu
-  pool:
-    vmImage: 'ubuntu-22.04'
-  steps:
-  - download: current
-    artifact: NuGet Package Ubuntu
-    displayName: 'Download build artifact'
-  - task: CopyFiles@2
-    inputs:
-      sourceFolder: $(Pipeline.Workspace)/NuGet Package Ubuntu
-      targetFolder: $(Build.SourcesDirectory)/BuildArtifacts/Packages/NuGet
-    displayName: 'Copy build artifact for test run'
-  - task: UseDotNet@2
-    inputs:
-      version: '9.x'
-    displayName: 'Install .NET 9'
-  - bash: ./build.sh --verbosity=diagnostic
-    workingDirectory: ./tests/script-runner/net9.0
+    workingDirectory: ./tests/frosting/net11.0
     displayName: 'Run integration tests'
     env:
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
@@ -555,6 +381,30 @@ jobs:
     displayName: 'Install .NET 10'
   - bash: ./build.sh --verbosity=diagnostic
     workingDirectory: ./tests/script-runner/net10.0
+    displayName: 'Run integration tests'
+    env:
+      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+
+- job: Test_Script_Runner_Ubuntu_Net11
+  displayName: Integration Tests Script Runner Ubuntu (.NET 11)
+  dependsOn: Build_Ubuntu
+  pool:
+    vmImage: 'ubuntu-22.04'
+  steps:
+  - download: current
+    artifact: NuGet Package Ubuntu
+    displayName: 'Download build artifact'
+  - task: CopyFiles@2
+    inputs:
+      sourceFolder: $(Pipeline.Workspace)/NuGet Package Ubuntu
+      targetFolder: $(Build.SourcesDirectory)/BuildArtifacts/Packages/NuGet
+    displayName: 'Copy build artifact for test run'
+  - task: UseDotNet@2
+    inputs:
+      version: '11.x'
+    displayName: 'Install .NET 11'
+  - bash: ./build.sh --verbosity=diagnostic
+    workingDirectory: ./tests/script-runner/net11.0
     displayName: 'Run integration tests'
     env:
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
