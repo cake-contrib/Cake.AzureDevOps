@@ -27,8 +27,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Cake.Common" Version="7.1.0" PrivateAssets="All" />
-    <PackageReference Include="Cake.Core" Version="7.1.0" PrivateAssets="All" />
+    <PackageReference Include="Cake.Common" Version="7.0.0" PrivateAssets="All" />
+    <PackageReference Include="Cake.Core" Version="7.0.0" PrivateAssets="All" />
     <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="9.0.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -38,6 +38,7 @@
     <PackageReference Include="Microsoft.VisualStudio.Services.InteractiveClient" Version="20.256.2" PrivateAssets="All" />
     <PackageReference Include="TfsUrlParser" Version="1.5.0" PrivateAssets="All" />
     <!--Transitive dependencies specified to fix security vulnerabilities-->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.1" />
     <PackageReference Include="System.Drawing.Common" Version="6.0.0" />
     <PackageReference Include="System.Security.Cryptography.Xml" Version="6.0.2" />
