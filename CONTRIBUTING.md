@@ -20,7 +20,7 @@ On Windows PowerShell run:
 ./build
 ```
 
-On OSX/Linux run:
+On macOS/Linux, install Mono for NuGet packaging, then run:
 
 ```bash
 ./build.sh

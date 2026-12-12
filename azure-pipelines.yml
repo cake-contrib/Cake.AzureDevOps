@@ -48,7 +48,7 @@ jobs:
 - job: Build_macOS
   displayName: Build & Test macOS
   pool:
-    vmImage: 'macOS-14'
+    vmImage: 'macOS-15'
   steps:
   # .NET 5 required for GitVersion
   - task: UseDotNet@2
@@ -67,6 +67,13 @@ jobs:
     inputs:
       version: '10.x'
     displayName: 'Install .NET 10'
+  - bash: |
+      set -e
+      brew install --cask mono-mdk
+      mono_bin=/Library/Frameworks/Mono.framework/Versions/Current/bin
+      "$mono_bin/mono" --version
+      echo "##vso[task.prependpath]$mono_bin"
+    displayName: 'Install Mono for NuGet packaging'
   - bash: |
       ./build.sh
     displayName: 'Cake Build'
@@ -261,7 +268,7 @@ jobs:
   displayName: Integration Tests Frosting macOS (.NET 8)
   dependsOn: Build_macOS
   pool:
-    vmImage: 'macOS-14'
+    vmImage: 'macOS-15'
   steps:
   - download: current
     artifact: NuGet Package macOS
@@ -286,7 +293,7 @@ jobs:
   displayName: Integration Tests Frosting macOS (.NET 9)
   dependsOn: Build_macOS
   pool:
-    vmImage: 'macOS-14'
+    vmImage: 'macOS-15'
   steps:
   - download: current
     artifact: NuGet Package macOS
@@ -310,7 +317,7 @@ jobs:
   displayName: Integration Tests Frosting macOS (.NET 10)
   dependsOn: Build_macOS
   pool:
-    vmImage: 'macOS-14'
+    vmImage: 'macOS-15'
   steps:
   - download: current
     artifact: NuGet Package macOS
@@ -335,7 +342,7 @@ jobs:
   displayName: Integration Tests Script Runner macOS (.NET 8)
   dependsOn: Build_macOS
   pool:
-    vmImage: 'macOS-14'
+    vmImage: 'macOS-15'
   steps:
   - download: current
     artifact: NuGet Package macOS
@@ -360,7 +367,7 @@ jobs:
   displayName: Integration Tests Script Runner macOS (.NET 9)
   dependsOn: Build_macOS
   pool:
-    vmImage: 'macOS-14'
+    vmImage: 'macOS-15'
   steps:
   - download: current
     artifact: NuGet Package macOS
@@ -384,7 +391,7 @@ jobs:
   displayName: Integration Tests Script Runner macOS (.NET 10)
   dependsOn: Build_macOS
   pool:
-    vmImage: 'macOS-14'
+    vmImage: 'macOS-15'
   steps:
   - download: current
     artifact: NuGet Package macOS

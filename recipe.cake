@@ -11,6 +11,7 @@ BuildParameters.SetParameters(
     repositoryName: "Cake.AzureDevOps",
     appVeyorAccountName: "cakecontrib",
     shouldUseDeterministicBuilds: true,
+    shouldUseTargetFrameworkPath: false, // SDK-style .NET builds do not need Mono reference assemblies.
     shouldGenerateDocumentation: false, // Fails to restore tool on AppVeyor
     shouldRunCoveralls: false, // Fails to restore tool on AppVeyor
     shouldRunCodecov: false); // Fails to restore tool on AppVeyor
