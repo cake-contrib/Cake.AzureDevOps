@@ -68,6 +68,13 @@ jobs:
       version: '10.x'
     displayName: 'Install .NET 10'
   - bash: |
+      set -e
+      brew install --cask mono-mdk
+      mono_bin=/Library/Frameworks/Mono.framework/Versions/Current/bin
+      "$mono_bin/mono" --version
+      echo "##vso[task.prependpath]$mono_bin"
+    displayName: 'Install Mono for NuGet packaging'
+  - bash: |
       ./build.sh
     displayName: 'Cake Build'
   - pwsh: .\tests\Verify-Packages.ps1
